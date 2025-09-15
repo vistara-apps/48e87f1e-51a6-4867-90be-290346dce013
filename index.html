@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidoCraft Blitz - Lightning Fast Video Creation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>VidoCraft <span class="blitz-text">BLITZ</span></h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#editor" class="nav-link">Editor</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+                <a href="#leaderboard" class="nav-link">Leaderboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Create <span class="highlight">Epic</span> Videos<br>
+                    <span class="sub-text">at Lightning Speed</span>
+                </h1>
+                <p class="hero-description">
+                    Transform your gaming moments into cinematic masterpieces with our revolutionary video editor.
+                    Fast, powerful, and designed for creators who never stop.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="startCreating()">Start Creating</button>
+                    <button class="btn btn-secondary" onclick="showTutorial()">Watch Demo</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="video-preview">
+                    <div class="preview-placeholder">
+                        <div class="play-icon">▶</div>
+                        <p>Your masterpiece awaits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose VidoCraft Blitz?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Edit videos in seconds with our optimized workflow and AI-powered tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Gaming Focused</h3>
+                    <p>Built specifically for gamers with esports highlights, montage tools, and competitive features.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Challenge Mode</h3>
+                    <p>Compete with other creators in timed challenges and climb the leaderboards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Pro Effects</h3>
+                    <p>Access professional-grade effects, transitions, and audio tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editor Section -->
+    <section id="editor" class="editor-section">
+        <div class="container">
+            <h2 class="section-title">Video Editor</h2>
+            <div class="editor-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📹</div>
+                        <h3>Drop your video here</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('videoInput').click()">Choose Video</button>
+                    </div>
+                </div>
+
+                <div class="editor-tools" id="editorTools" style="display: none;">
+                    <div class="timeline">
+                        <div class="timeline-header">
+                            <button class="tool-btn" onclick="playVideo()">▶ Play</button>
+                            <button class="tool-btn" onclick="pauseVideo()">⏸ Pause</button>
+                            <button class="tool-btn" onclick="trimVideo()">✂ Trim</button>
+                            <button class="tool-btn" onclick="addEffect()">✨ Effect</button>
+                        </div>
+                        <div class="timeline-track">
+                            <div class="timeline-progress" id="timelineProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="video-canvas">
+                        <video id="videoElement" controls style="max-width: 100%; border-radius: 8px;"></video>
+                    </div>
+
+                    <div class="effects-panel">
+                        <h4>Quick Effects</h4>
+                        <div class="effects-grid">
+                            <button class="effect-btn" onclick="applyEffect('slowmo')">🐌 Slow Mo</button>
+                            <button class="effect-btn" onclick="applyEffect('speed')">⚡ Speed Up</button>
+                            <button class="effect-btn" onclick="applyEffect('glow')">✨ Glow</button>
+                            <button class="effect-btn" onclick="applyEffect('neon')">🌈 Neon</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section id="challenges" class="challenges-section">
+        <div class="container">
+            <h2 class="section-title">Daily Challenges</h2>
+            <div class="challenges-grid">
+                <div class="challenge-card active">
+                    <div class="challenge-header">
+                        <h3>Speed Edit Challenge</h3>
+                        <span class="challenge-points">500 pts</span>
+                    </div>
+                    <p>Create a 30-second highlight reel in under 5 minutes</p>
+                    <button class="btn btn-primary">Accept Challenge</button>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>Effect Master</h3>
+                        <span class="challenge-points">300 pts</span>
+                    </div>
+                    <p>Use 5 different effects in a single video</p>
+                    <button class="btn btn-secondary">Accept Challenge</button>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>Trending Creator</h3>
+                        <span class="challenge-points">750 pts</span>
+                    </div>
+                    <p>Create content using this week's trending sound</p>
+                    <button class="btn btn-secondary">Accept Challenge</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <h2 class="section-title">Top Creators</h2>
+            <div class="leaderboard">
+                <div class="leaderboard-item top-creator">
+                    <div class="rank">1</div>
+                    <div class="creator-info">
+                        <div class="creator-avatar">🎮</div>
+                        <div class="creator-details">
+                            <h4>GamerPro2024</h4>
+                            <p>12,450 points</p>
+                        </div>
+                    </div>
+                    <div class="creator-badge">👑</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">2</div>
+                    <div class="creator-info">
+                        <div class="creator-avatar">🎯</div>
+                        <div class="creator-details">
+                            <h4>EditMaster</h4>
+                            <p>11,892 points</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">3</div>
+                    <div class="creator-info">
+                        <div class="creator-avatar">🚀</div>
+                        <div class="creator-details">
+                            <h4>BlitzKing</h4>
+                            <p>10,743 points</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>VidoCraft <span class="blitz-text">BLITZ</span></h3>
+                    <p>Lightning fast video creation for gamers</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Help</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VidoCraft Blitz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
