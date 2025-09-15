@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userId      String   @id @default(cuid())
+  frameAccount String?  @unique
+  createdAt   DateTime @default(now())
+  planTier    String   @default("free") // free, basic, premium
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  projects Project[]
+  creations Creation[]
+
+  @@map("users")
+}
+
+model Project {
+  projectId String   @id @default(cuid())
+  userId    String
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    String   @default("draft") // draft, processing, completed, failed
+  videoUrl  String?
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  creations Creation[]
+
+  @@map("projects")
+}
+
+model Asset {
+  assetId   String   @id @default(cuid())
+  type      String   // video, image, audio
+  url       String
+  tags      String[] // Array of tags for search
+  createdAt DateTime @default(now())
+  duration  Int?     // For video/audio assets
+  width     Int?     // For image/video assets
+  height    Int?     // For image/video assets
+
+  @@map("assets")
+}
+
+model Creation {
+  creationId String   @id @default(cuid())
+  projectId  String
+  userId     String
+  prompt     String?  // AI generation prompt
+  videoUrl   String?
+  thumbnailUrl String?
+  createdAt  DateTime @default(now())
+  frameUrl   String?  // Farcaster frame URL
+
+  // Relations
+  project    Project  @relation(fields: [projectId], references: [projectId], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("creations")
+}
+
